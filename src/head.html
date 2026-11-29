@@ -117,6 +117,10 @@ section.view.on{display:grid;gap:22px}
 .deck{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .spread{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .spread .pos{font-size:12px;color:var(--mute);text-align:center;margin-bottom:4px}
+.tcross{display:grid;grid-template-columns:3fr .78fr;gap:12px;align-items:center;margin-top:12px}.tc-x{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tc-x .p5{grid-area:1/2}.tc-x .p1,.tc-x .p2{grid-area:2/2}.tc-x .p3{grid-area:3/2}.tc-x .p4{grid-area:2/1}.tc-x .p6{grid-area:2/3}.tc-x .p2{transform:rotate(90deg) scale(.86);z-index:2}.tc-x .p2 .face{box-shadow:0 0 0 2px var(--ink),0 0 18px rgba(0,0,0,.6)}.tc-s{display:grid;gap:6px}.tc{position:relative}.tc .card{pointer-events:none}.tpool .tc .card{pointer-events:auto}
+.tn{position:absolute;top:-6px;left:-5px;z-index:3;background:var(--seal);color:#fff5e9;border-radius:999px;min-width:18px;height:18px;font-size:11px;font-weight:700;display:grid;place-items:center}.tc-x .p2 .tn{transform:rotate(-90deg);left:auto;right:-5px}
+.tpool{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:12px}.tpool .card.sel{opacity:.45}
+#tdeep ol{margin:6px 0 0 20px;display:grid;gap:6px}#tdeep input{margin-top:4px}
 .read{display:grid;gap:12px}
 .read .it{border-left:3px solid var(--line);padding-left:12px}
 .read .it b{font-family:var(--serif)}
@@ -326,7 +330,7 @@ table.tiers th{white-space:nowrap;width:1%}
     <ol class="guide">
       <li><b>내 정보 입력</b> 생년월일(양력·음력)과 태어난 시를 넣습니다. 시를 모르면 "시를 모릅니다"에 체크하세요.</li>
       <li><b>사주</b> 맨 위의 "오늘의 운세 보기"를 누르면 광고를 본 뒤 오늘의 운세가 열립니다. 연도를 골라 해마다의 운세를 봅니다. 맨 아래에 종합의견이 있습니다. 제목 옆의 ? 를 누르면 어려운 말을 풀어 줍니다.</li>
-      <li><b>타로</b> 오늘의 운세 타로입니다. 광고를 한 번 보면 총운, 애정·관계, 재물·일 카드 세 장을 직접 뒤집어 봅니다.</li>
+      <li><b>타로</b> 오늘의 운세 타로는 광고를 한 번 보면 총운, 애정·관계, 재물·일 카드 세 장을 직접 뒤집어 봅니다. 심층 타로는 한 가지 질문을 정해 켈틱 크로스 열 장을 뽑고, 자리별 풀이와 판 전체 분석을 받습니다.</li>
       <li><b>별자리</b> 태어난 순간의 하늘로 보는 서양 점성술입니다. 태양·달·상승궁과 행성의 자리, 오늘의 별자리 운세를 광고 한 번으로 봅니다.</li>
       <li><b>궁합</b> 상대의 생년월일을 넣으면 두 사람의 점수와 풀이가 나옵니다.</li>
       <li><b>관상</b> 정면 사진을 찍거나 고르면 얼굴 비율을 재서 풀이하고 사주와 겹쳐 읽습니다. 사진은 저장하지 않습니다.</li>
@@ -336,9 +340,9 @@ table.tiers th{white-space:nowrap;width:1%}
     <table class="tiers">
       <tr><th><span class="tier free" style="margin:0">무료</span></th><td>사주 원국, 오행과 육신 요약, 올해 총운, 궁합 총점, 관상 얼굴형과 총점, 어려운 말 풀이</td></tr>
       <tr><th><span class="tier ad" style="margin:0">광고 보고 보기</span></th><td>오늘의 운세(점수, 재물·일·애정 운, 기회와 조심할 것, 행운의 색과 숫자, 어제와 내일), 오늘의 운세 타로(카드 세 장), 별자리 차트와 오늘의 별자리 운세. 각각 광고 한 번에 그날 하루 열립니다</td></tr>
-      <tr><th><span class="tier paid" style="margin:0">유료 <span class="pp">990원</span></span></th><td><b>사주 한 명</b>: 상세 풀이 전체(월별 흐름과 해마다의 운세 포함), 관상 상세(부위마다 뜻과 살리는 법), 통합 리딩, 사주·관상 풀이 문서(PDF). 오늘의 운세와 타로, 별자리도 광고 없이 봅니다<br><b>궁합 한 쌍</b>: 항목별 풀이와 종합의견</td></tr>
+      <tr><th><span class="tier paid" style="margin:0">유료 <span class="pp">990원</span></span></th><td><b>사주 한 명</b>: 상세 풀이 전체(월별 흐름과 해마다의 운세 포함), 관상 상세(부위마다 뜻과 살리는 법), 통합 리딩, 사주·관상 풀이 문서(PDF). 오늘의 운세와 타로, 별자리도 광고 없이 봅니다<br><b>궁합 한 쌍</b>: 항목별 풀이와 종합의견<br><b>심층 타로 한 판</b>: 켈틱 크로스 열 자리 풀이와 판 전체 분석(뽑기와 첫 자리는 무료)</td></tr>
     </table>
-    <p class="note">자동으로 갱신되는 결제는 없습니다. 자물쇠가 걸린 내용은 사주 한 명, 궁합 한 쌍마다 <span class="pp">990원</span>에 열립니다. 입력한 정보는 이 기기에만 저장되고, 화면 맨 아래에서 전부 지울 수 있습니다. 풀이는 오락·참고용입니다.</p>
+    <p class="note">자동으로 갱신되는 결제는 없습니다. 자물쇠가 걸린 내용은 사주 한 명, 궁합 한 쌍, 심층 타로 한 판마다 <span class="pp">990원</span>에 열립니다. 입력한 정보는 이 기기에만 저장되고, 화면 맨 아래에서 전부 지울 수 있습니다. 풀이는 오락·참고용입니다.</p>
     <button class="primary" id="guideStart" type="button">내 정보 입력하고 시작</button>
     <button class="ghost" id="guideClose" type="button">예시 먼저 둘러보기</button>
   </div>
@@ -373,6 +377,12 @@ table.tiers th{white-space:nowrap;width:1%}
       <li>사주와 오늘의 타로를 겹쳐 읽는 통합 리딩</li>
       <li>사주와 관상 풀이를 한 권으로 받는 PDF 문서</li>
       <li>관상 부위별 풀이, 좋아지는 변화, 나이의 자리, 종합의견</li>
+    </ul>
+    <ul class="perk" id="payPerkTarot" hidden>
+      <li>켈틱 크로스 열 자리 풀이(카드마다 열쇳말, 그림의 뜻, 자리의 뜻)</li>
+      <li>판 전체 분석: 카드 구성, 많은 것과 없는 것, 원소 궁합, 시간의 흐름</li>
+      <li>나와 주변, 겉마음과 속마음, 두려움과 결과 비교</li>
+      <li>내 사주와 겹쳐 읽기, 결론과 지금 할 일 세 가지</li>
     </ul>
     <ul class="perk" id="payPerkMatch" hidden>
       <li>겉궁합, 속궁합, 살림 궁합의 항목별 풀이</li>

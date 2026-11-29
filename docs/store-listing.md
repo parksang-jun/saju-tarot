@@ -59,6 +59,7 @@
 ■ 오늘의 운세와 타로
 · 오늘의 운세: 오늘의 점수, 재물·일·애정 운, 기회와 조심할 것, 행운의 색과 숫자. 어제와 내일도 볼 수 있습니다.
 · 오늘의 운세 타로: 하루 세 장으로 오늘의 총운, 애정·관계, 재물·일을 봅니다.
+· 심층 타로: 한 가지 질문에 켈틱 크로스 열 장을 직접 뽑아 자리별 풀이, 원소 궁합, 시간의 흐름, 결론과 지금 할 일을 받습니다.
 · 통합 리딩: 오늘의 카드를 내 사주에 필요한 기운과 겹쳐 읽습니다.
 
 ■ 쉬운 말 풀이
@@ -71,7 +72,7 @@
 ■ 무료와 유료
 · 무료: 사주 원국, 올해 총운, 궁합 총점, 관상 얼굴형과 총점
 · 광고 보고 보기: 오늘의 운세, 오늘의 운세 타로, 별자리(각각 광고 한 번에 그날 하루)
-· 유료 990원: 사주 한 명의 상세 풀이 전체(관상 상세, 통합 리딩, 풀이 문서 PDF 포함, 광고 없음), 궁합 한 쌍의 상세 풀이
+· 유료 990원: 사주 한 명의 상세 풀이 전체(관상 상세, 통합 리딩, 풀이 문서 PDF 포함, 광고 없음), 궁합 한 쌍의 상세 풀이, 심층 타로 한 판(뽑기와 첫 자리는 무료)
 · 구독이 없습니다. 한 번 결제한 사주와 궁합은 그 기기에서 계속 볼 수 있습니다.
 
 이 앱의 사주, 타로, 궁합, 관상, 별자리 풀이와 점수는 오락·참고용입니다. 건강, 법률, 투자 등 중요한 결정의 근거로 쓰지 마세요.
@@ -127,6 +128,7 @@ Deungbul ("lantern") reads your Korean four-pillar chart, saju, together with fa
 ■ Daily fortune and tarot
 · Daily fortune: today's score, money, work and love, chances and cautions, lucky color and number. Yesterday and tomorrow too.
 · Today's fortune tarot: three cards for the day, love and relationships, and money and work.
+· In-depth tarot: draw the ten-card Celtic Cross on one question and get each position, elemental dignities, the flow of time, a conclusion and what to do now.
 · Combined reading: today's cards read against the element your saju needs.
 
 ■ Plain language
@@ -139,7 +141,7 @@ Deungbul ("lantern") reads your Korean four-pillar chart, saju, together with fa
 ■ Free and paid
 · Free: your four pillars, this year's overall fortune, match score, face type and score
 · With an ad: daily fortune, today's fortune tarot, Stars (one ad opens each for the day)
-· Paid, one-time: the full detailed reading for one person's saju (detailed face reading, combined reading and PDF document included, no ads), or the detailed reading for one pair
+· Paid, one-time: the full detailed reading for one person's saju (detailed face reading, combined reading and PDF document included, no ads), the detailed reading for one pair, or one in-depth tarot spread (drawing and the first position are free)
 · No subscription. A reading you opened stays open on that device.
 
 Saju, tarot, match, face and astrology readings and scores in this app are for entertainment and reference. Do not use them as a basis for health, legal or investment decisions.

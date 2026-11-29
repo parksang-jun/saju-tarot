@@ -47,5 +47,8 @@ async def main():
         await shot('8-face-parts', '#v-face .lock', 4)
         await pg.click('nav a[data-v=astro]'); await pg.wait_for_timeout(400); await shot('9-astro', '#v-astro h2', -12)
         await pg.click('nav a[data-v=saju]'); await pg.wait_for_timeout(300); await shot('10-doc', '#s-doc', -260)
+        await pg.click('nav a[data-v=tarot]'); await pg.wait_for_timeout(300)
+        await pg.evaluate("S.ttopic='work'; S.tq=EN?'Should I change jobs this year':'올해 이직해도 될까요'; (()=>{const r=rng(7), ix=[]; while(ix.length<10){const i=Math.floor(r()*78); if(!ix.includes(i)) ix.push(i);} const sp={id:'shot',d:'2026.11.29',topic:'work',q:S.tq,pool:[],sel:[],picks:ix.map(i=>({i,rev:r()<.25}))}; Access.add('t:shot'); store.set('mw-tdeep',{cur:sp,hist:[]}); renderTarot();})()")
+        await pg.wait_for_timeout(900); await shot('11-tarot-deep', '#tdeep', -70)
         print('errors', errs); await b.close()
 asyncio.run(main())

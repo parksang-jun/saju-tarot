@@ -1,4 +1,4 @@
-/* ===== 결제: 사주 한 명, 궁합 한 쌍을 열 때마다 한 번 결제(소모성 인앱 상품) =====
+/* ===== 결제: 사주 한 명, 궁합 한 쌍, 심층 타로 한 판을 열 때마다 한 번 결제(소모성 인앱 상품) =====
    앱에서는 스토어 인앱결제(RevenueCat), 웹 미리보기에서는 테스트 모드. */
 const PAY_CONFIG = {
   androidKey: 'REPLACE_WITH_REVENUECAT_ANDROID_PUBLIC_KEY',   // RevenueCat > Project > API keys > Google Play
@@ -41,6 +41,7 @@ const Pay = {
 };
 function payTarget() {
   const u = S.user, who = x => esc(x.name || T('이름 없음', 'No name')) + ' · ' + (x.cal === 'solar' ? T('양력 ', 'Solar ') : x.cal === 'leap' ? T('음력 윤달 ', 'Lunar leap ') : T('음력 ', 'Lunar ')) + x.y + '.' + x.m + '.' + x.d + ' ' + (siOf(x) < 0 ? T('시 모름', 'hour unknown') : SI_NAME[siOf(x)]) + ' · ' + (x.gender === 'M' ? T('남', 'M') : T('여', 'F'));
+  if (S.payKind === 'tarot') { const sp = tdGet().cur || {}; return { key: 't:' + sp.id, title: T('이 타로 열기', 'Open this tarot reading'), desc: TOPICS[sp.topic || 'all'] + (sp.q ? ' · ' + esc(sp.q) : ''), blocked: !sp.id, why: T('먼저 카드를 뽑아 주세요.', 'Draw the cards first.') }; }
   return S.payKind === 'match'
     ? { key: 'm:' + pairKey(), title: T('이 궁합 열기', 'Open this match'), desc: who(u) + '<br>' + who(S.partner), blocked: u.example || S.partner.example, why: T('예시 데이터로는 결제할 수 없습니다. 내 정보와 상대 정보를 먼저 입력하세요.', 'The example cannot be purchased. Enter your details and your partner\'s first.') }
     : { key: 's:' + profileKey(u), title: T('이 사주 열기', 'Open this saju'), desc: who(u), blocked: u.example, why: T('예시 데이터로는 결제할 수 없습니다. 내 정보를 먼저 입력하세요.', 'The example cannot be purchased. Enter your details first.') };
@@ -48,13 +49,13 @@ function payTarget() {
 function renderPlans() {
   const t = payTarget(), go = $('payGo'), msg = { loading: T('스토어에서 가격을 불러오는 중입니다.', 'Loading the price from the store.'), nokey: T('결제 설정이 아직 끝나지 않은 빌드입니다.', 'Payments are not set up in this build yet.'), empty: T('판매 중인 상품이 없습니다. 잠시 뒤 다시 열어 주세요.', 'Nothing is on sale right now. Please open this again in a moment.'), error: T('스토어에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 열어 주세요.', 'Could not reach the store. Check your connection and open this again.') }[Pay.state];
   $('payTitle').textContent = t.title;
-  $('payPerk').hidden = S.payKind === 'match'; $('payPerkMatch').hidden = S.payKind !== 'match';
-  $('plans').innerHTML = '<div class="plan on"><span>' + (S.payKind === 'match' ? T('궁합 1쌍', 'Match for 1 couple') : T('사주 1명', 'Saju for 1 person')) + '<small>' + t.desc + '</small></span><span class="pr">' + esc(Pay.price()) + '</span></div>';
+  $('payPerk').hidden = S.payKind !== 'saju'; $('payPerkMatch').hidden = S.payKind !== 'match'; $('payPerkTarot').hidden = S.payKind !== 'tarot';
+  $('plans').innerHTML = '<div class="plan on"><span>' + (S.payKind === 'match' ? T('궁합 1쌍', 'Match for 1 couple') : S.payKind === 'tarot' ? T('심층 타로 1판', 'In-depth tarot, 1 spread') : T('사주 1명', 'Saju for 1 person')) + '<small>' + t.desc + '</small></span><span class="pr">' + esc(Pay.price()) + '</span></div>';
   $('payDemo').hidden = NATIVE; $('payNote').hidden = false;
   if (NATIVE && (t.blocked || msg)) { go.hidden = true; $('payMsg').textContent = t.blocked ? t.why : msg; return; }
   go.hidden = false; go.textContent = NATIVE ? T(Pay.price() + ' 결제하고 열기', 'Pay ' + Pay.price() + ' and open') : T('테스트 결제로 열기', 'Open with a test payment');
 }
-function openPay(kind) { S.payKind = kind === 'match' ? 'match' : 'saju'; $('payMsg').textContent = ''; renderPlans(); const d = $('pay'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+function openPay(kind) { S.payKind = kind === 'match' || kind === 'tarot' ? kind : 'saju'; $('payMsg').textContent = ''; renderPlans(); const d = $('pay'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
 $('payGo').onclick = async () => {
   const t = payTarget(), go = $('payGo'), done = () => { Access.add(t.key); $('pay').close(); renderAll(); fx.burst($('editBtn'), 90); };
   if (!NATIVE) return done();

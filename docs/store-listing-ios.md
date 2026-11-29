@@ -73,6 +73,7 @@ App Store Connect에 그대로 붙여 넣는 값. 구글플레이용은 `store-l
 ■ 오늘의 운세와 타로
 · 오늘의 운세: 오늘의 점수, 재물·일·애정 운, 기회와 조심할 것, 행운의 색과 숫자. 어제와 내일도 볼 수 있습니다.
 · 오늘의 운세 타로: 하루 세 장으로 오늘의 총운, 애정·관계, 재물·일을 봅니다.
+· 심층 타로: 한 가지 질문에 켈틱 크로스 열 장을 직접 뽑아 자리별 풀이, 원소 궁합, 시간의 흐름, 결론과 지금 할 일을 받습니다.
 · 통합 리딩: 오늘의 카드를 내 사주에 필요한 기운과 겹쳐 읽습니다.
 
 ■ 쉬운 말 풀이
@@ -85,7 +86,7 @@ App Store Connect에 그대로 붙여 넣는 값. 구글플레이용은 `store-l
 ■ 무료와 유료
 · 무료: 사주 원국, 올해 총운, 궁합 총점, 관상 얼굴형과 총점
 · 광고 보고 보기: 오늘의 운세, 오늘의 운세 타로, 별자리(각각 광고 한 번에 그날 하루)
-· 유료 990원: 사주 한 명의 상세 풀이 전체(관상 상세, 통합 리딩, 풀이 문서 PDF 포함, 광고 없음), 궁합 한 쌍의 상세 풀이
+· 유료 990원: 사주 한 명의 상세 풀이 전체(관상 상세, 통합 리딩, 풀이 문서 PDF 포함, 광고 없음), 궁합 한 쌍의 상세 풀이, 심층 타로 한 판(뽑기와 첫 자리는 무료)
 · 구독이 없습니다. 한 번 결제한 사주와 궁합은 그 기기에서 계속 볼 수 있습니다.
 
 이 앱의 사주, 타로, 궁합, 관상, 별자리 풀이와 점수는 오락·참고용입니다. 건강, 법률, 투자 등 중요한 결정의 근거로 쓰지 마세요.
@@ -159,6 +160,7 @@ Deungbul ("lantern") reads your Korean four-pillar chart, saju, together with fa
 ■ Daily fortune and tarot
 · Daily fortune: today's score, money, work and love, chances and cautions, lucky color and number. Yesterday and tomorrow too.
 · Today's fortune tarot: three cards for the day, love and relationships, and money and work.
+· In-depth tarot: draw the ten-card Celtic Cross on one question and get each position, elemental dignities, the flow of time, a conclusion and what to do now.
 · Combined reading: today's cards read against the element your saju needs.
 
 ■ Plain language
@@ -171,7 +173,7 @@ Deungbul ("lantern") reads your Korean four-pillar chart, saju, together with fa
 ■ Free and paid
 · Free: your four pillars, this year's overall fortune, match score, face type and score
 · With an ad: daily fortune, today's fortune tarot, Stars (one ad opens each for the day)
-· Paid, one-time: the full detailed reading for one person's saju (detailed face reading, combined reading and PDF document included, no ads), or the detailed reading for one pair
+· Paid, one-time: the full detailed reading for one person's saju (detailed face reading, combined reading and PDF document included, no ads), the detailed reading for one pair, or one in-depth tarot spread (drawing and the first position are free)
 · No subscription. A reading you opened stays open on that device.
 
 Saju, tarot, match, face and astrology readings and scores in this app are for entertainment and reference. Do not use them as a basis for health, legal or investment decisions.
@@ -219,7 +221,8 @@ Saju, tarot, match, face and astrology readings and scores in this app are for e
 3. 유료 기능: 자물쇠가 걸린 곳을 누르면 소모품 인앱 구입(reading_1000)으로 사주 한 명 또는 궁합 한 쌍의 상세 풀이가 열립니다. 샌드박스 계정으로 확인할 수 있습니다. 구독은 없습니다.
 4. 보상형 광고: "오늘의 운세", "오늘의 운세 타로", "별자리"는 광고를 끝까지 보면 각각 그날 하루 열립니다. 광고가 준비되지 않으면 광고 없이 열립니다.
 5. 풀이 문서: 유료로 연 사주 화면 맨 아래에서 사주와 관상 풀이를 PDF로 만듭니다. 기기 안에서 만들어 공유 창으로 넘기며 서버로 보내지 않습니다.
-6. 풀이는 오락·참고용이라고 앱 안에 적어 두었습니다.
+6. 심층 타로: 타로 탭 아래에서 질문을 정하고 열 장을 뽑습니다. 뽑기와 첫 자리 풀이는 무료이고, 나머지는 같은 소모성 상품(990원)으로 한 판씩 엽니다.
+7. 풀이는 오락·참고용이라고 앱 안에 적어 두었습니다.
 
 The app reads Korean four-pillar astrology (saju) together with face-proportion reading. No account is required. Face photos are measured on device only (68 landmark positions) and are never stored or uploaded; no face identification is performed. Paid content is unlocked with the consumable in-app purchase "reading_1000". The daily fortune, daily tarot and astrology tabs each open for the day after a rewarded ad. An opened reading can be exported as a PDF that is generated on device and handed to the system share sheet.
 ```

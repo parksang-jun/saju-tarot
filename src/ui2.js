@@ -230,7 +230,7 @@ if (!store.get('mw-guide')) setTimeout(openGuide, 400);
 $('resetBtn').onclick = () => { const d = $('resetDlg'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); };
 $('resetCancel').onclick = () => $('resetDlg').close();
 $('resetGo').onclick = () => {
-  ['mw-user', 'mw-user2', 'mw-partner', 'mw-premium', 'mw-streak', 'mw-today', 'mw-tarot3', 'mw-guide', 'mw-fb'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  ['mw-user', 'mw-user2', 'mw-partner', 'mw-premium', 'mw-streak', 'mw-today', 'mw-tarot3', 'mw-guide', 'mw-fb', 'mw-psy'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
   Object.assign(S, { user: Object.assign({}, EXAMPLE), partner: Object.assign({}, PARTNER_EXAMPLE), selYear: 0, topic: 'all', rel: 'love', why: false, pEdit: false, deepText: '', matchText: '', todayOpen: false, streak: 1, plan: 1 });
   store.set('mw-streak', { last: todayStr(), n: 1 });
   $('resetDlg').close(); $('birthForm').hidden = true; $('f-msg').textContent = '';

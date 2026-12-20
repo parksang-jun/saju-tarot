@@ -37,6 +37,8 @@
 · 10년 단위 운(대운): 지나온 운, 지금의 운, 다가올 운
 · 연도를 골라 보는 해마다의 운세와 열두 달 흐름, 조심할 것
 · 인생 운 그래프와 종합의견
+· 성격 검사(열 문항)와 함께 읽기: 사주가 본 나, 내가 답한 나, 둘을 함께 읽은 풀이
+· 내 삶으로 다듬는 사주: 지나온 해를 평가하면 앞으로의 풀이를 내 삶에 맞춰 다듬습니다
 
 ■ 관상
 · 정면 사진 한 장으로 얼굴 비율을 재서 오행형, 삼정, 오관, 십이궁을 풀이합니다.
@@ -107,6 +109,8 @@ Deungbul ("lantern") reads your Korean four-pillar chart, saju, together with fa
 · Ten-year luck cycles: past, present and coming
 · Year-by-year fortune with a twelve-month flow and things to watch
 · A lifetime luck graph and an overall summary
+· Read with a ten-item personality check: you as your saju sees you, you as you answered, and the two together
+· A reading that learns from your life: rate past years and the years ahead are refitted to you
 
 ■ Face reading
 · One front photo measures your facial proportions and reads your element type, three zones, five features and twelve palaces.

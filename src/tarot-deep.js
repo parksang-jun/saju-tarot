@@ -118,6 +118,23 @@ const TD_RANK_ADV = T([
   ['Take responsibility and decide. You are in a place to lead.', 'Do not decide alone. Hear another view.']
 ]);
 const TD_WEL = T(['불', '물', '공기', '흙'], ['Fire', 'Water', 'Air', 'Earth']);
+/* 황금새벽회(Golden Dawn)의 데칸 대응: 2~10번 카드는 황도 열두 별자리를 열흘씩 나눈 36데칸에 하나씩 놓인다. 행성은 칼데아 순서. */
+const TD_SIGN = T(['양자리', '황소자리', '쌍둥이자리', '게자리', '사자자리', '처녀자리', '천칭자리', '전갈자리', '사수자리', '염소자리', '물병자리', '물고기자리'], ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces']);
+const TD_PLANET = T(['토성', '목성', '화성', '태양', '금성', '수성', '달'], ['Saturn', 'Jupiter', 'Mars', 'the Sun', 'Venus', 'Mercury', 'the Moon']);
+const TD_SIGN_START = [[3, 21], [4, 20], [5, 21], [6, 21], [7, 23], [8, 23], [9, 23], [10, 23], [11, 22], [12, 22], [1, 20], [2, 19]];
+const TD_SUIT_SIGNS = [[0, 4, 8], [3, 7, 11], [6, 10, 2], [9, 1, 5]];   // 완드 양·사자·사수, 컵 게·전갈·물고기, 소드 천칭·물병·쌍둥이, 펜타클 염소·황소·처녀
+const TD_MAJOR_SIGN = { 4: 0, 5: 1, 6: 2, 7: 3, 8: 4, 9: 5, 11: 6, 13: 7, 14: 8, 15: 9, 17: 10, 18: 11 };
+function tdSpan(sign, dec) {   // 별자리(또는 그 안의 데칸)가 차지하는 날짜
+  const st = TD_SIGN_START[sign], a = new Date(2027, st[0] - 1, st[1] + (dec < 0 ? 0 : dec * 10)), b = new Date(a.getTime()); b.setDate(b.getDate() + (dec < 0 ? 29 : 9));
+  const f = d => T((d.getMonth() + 1) + '월 ' + d.getDate() + '일', ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + ' ' + d.getDate());
+  return f(a) + '~' + f(b);
+}
+function tdAstro(i) {   // 카드의 점성 대응과 시기. 없으면 null
+  if (i < 22) { const sg = TD_MAJOR_SIGN[i]; return sg === undefined ? null : { name: TD_SIGN[sg], when: tdSpan(sg, -1) }; }
+  const s = Math.floor((i - 22) / 14), r = (i - 22) % 14; if (r < 1 || r > 9) return null;
+  const dec = (r - 1) % 3, sg = TD_SUIT_SIGNS[s][Math.floor((r - 1) / 3)], pl = (2 + sg * 3 + dec) % 7;   // 양자리 첫 데칸이 화성
+  return { name: T(TD_SIGN[sg] + '의 ' + TD_PLANET[pl], TD_PLANET[pl].replace(/^the /, '') + ' in ' + TD_SIGN[sg]), when: tdSpan(sg, dec) };
+}
 
 const tdGet = () => { const s = store.get('mw-tdeep'); return s && Array.isArray(s.hist) ? s : { cur: null, hist: [] }; };
 const tdSet = s => store.set('mw-tdeep', s);
@@ -145,7 +162,7 @@ function tdItem(sp, n, K) {
   const k = K[n], lead = k.val === 0 ? '' : TD_LEAD[n][k.val < 0 ? 1 : 0], tl = tdTopicLine(k, sp.topic);
   return '<div class="it"><b class="c' + k.c.el + '">' + (n + 1) + '. ' + TD_POS[n] + ' · ' + esc(k.c.name) + '</b>' + (n === 1 ? '' : dirTag(k.rev)) +
     '<p class="note">' + TD_POS_D[n] + '</p>' +
-    '<p class="fm"><b>' + T('열쇳말', 'Keywords') + '</b> ' + k.kw + (k.major ? ' · <b>' + T('별', 'Star') + '</b> ' + k.astro + ' (' + TD_WEL[k.wel] + ')' : '') + '</p>' +
+    '<p class="fm"><b>' + T('열쇳말', 'Keywords') + '</b> ' + k.kw + (k.major ? ' · <b>' + T('별', 'Star') + '</b> ' + k.astro + ' (' + TD_WEL[k.wel] + ')' : tdAstro(sp.picks[n].i) ? ' · <b>' + T('별', 'Star') + '</b> ' + tdAstro(sp.picks[n].i).name : '') + '</p>' +
     '<p>' + k.text + '</p>' + (lead ? '<p>' + lead + '</p>' : '') + (tl ? '<p>' + tl + '</p>' : '') + '</div>';
 }
 /* 원소 궁합: 같은 원소는 강해지고, 불-공기와 물-흙은 돕고, 불-물과 공기-흙은 부딪친다 */
@@ -220,6 +237,12 @@ function tdAnalysis(sp, K) {
       (hit >= 3 ? T('카드가 나에게 모자란 것을 채워 주는 판입니다. ', 'This spread supplies what you lack. ') : hit === 0 ? T('필요한 기운이 판에 보이지 않습니다. 색, 방향, 사람으로 그 기운을 따로 보태세요. ', 'The energy you need does not appear in the spread. Add it separately through color, direction and people. ') : '') +
       T('사주와 겹쳐 보면 지금은 <b>' + tn[0] + '</b>입니다. ', 'Read with your saju, this is <b>' + tn[0] + '</b>. ') + tn[1]);
   }
+  /* 시기와 숨은 조언 */
+  const w6 = tdAstro(sp.picks[5].i), w10 = tdAstro(sp.picks[9].i);
+  if (w6 || w10) add(T('때를 짚어 보면', 'A hint of timing'), (w6 ? T('다가오는 일의 카드(' + esc(K[5].c.name) + ')는 ' + w6.name + '에 놓인 카드로, ' + w6.when + ' 무렵을 가리킵니다. ', 'The card for what is coming, ' + esc(K[5].c.name) + ', sits at ' + w6.name + ', pointing to around ' + w6.when + '. ') : '') + (w10 ? T('결과의 카드(' + esc(K[9].c.name) + ')는 ' + w10.name + '에 놓인 카드로, ' + w10.when + ' 무렵입니다. ', 'The outcome card, ' + esc(K[9].c.name) + ', sits at ' + w10.name + ', around ' + w10.when + '. ') : '') + T('카드와 별자리의 대응으로 짚은 것이라 참고로만 보세요.', 'This comes from the card-to-zodiac correspondences, so treat it as a hint only.'));
+  let qs = sp.picks.reduce((a, q) => a + (q.i < 22 ? q.i : (q.i - 22) % 14 < 10 ? (q.i - 22) % 14 + 1 : 0), 0); while (qs > 21) qs = String(qs).split('').reduce((a, d) => a + +d, 0);
+  const qc = tdCard({ i: qs, rev: false });
+  add(T('판의 숨은 조언', 'The hidden counsel of the spread'), T('열 장의 숫자를 모두 더해 줄이면 ' + qs + ', <b>' + esc(qc.c.name) + '</b> 카드가 됩니다. 판 전체가 한마디로 건네는 말입니다. ', 'The numbers of the ten cards add and reduce to ' + qs + ', the card <b>' + esc(qc.c.name) + '</b>: what the whole spread says in one word. ') + qc.adv);
   /* 11. 결론과 실천 */
   const score = 3 * o + 2 * f + n + 0.5 * (K[2].val + K[3].val + K[4].val + K[6].val + K[7].val + K[8].val);
   const vd = score >= 7 ? T(['밀고 나가도 좋습니다', '판 전체가 좋은 쪽을 가리킵니다. 망설이던 일이라면 지금 움직여도 됩니다.'], ['You can go ahead', 'The whole spread points the good way. If you were hesitating, you can move now.'])

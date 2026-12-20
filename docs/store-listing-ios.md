@@ -46,7 +46,8 @@ App Store Connect에 그대로 붙여 넣는 값. 구글플레이용은 `store-l
 · 절기 기준 만세력으로 년·월·일·시 네 기둥을 세웁니다. 양력, 음력, 윤달 입력을 지원합니다.
 · 태어난 시는 자시부터 해시까지 열두 시로 고르고, 모르면 시 없이 봅니다.
 · 오행 분포와 육신(십성) 분석: 비겁·식상·재성·관성·인성의 비율, 지장간, 육신끼리의 작용
-· 신강·신약과 나에게 필요한 기운
+· 신강·신약과 나에게 필요한 기운(억부와 조후 두 기준)
+· 명리 정밀 분석: 통근과 투간, 합·충·형·파·해·원진, 열두 신살과 귀인, 납음오행, 올해 간지와 원국의 작용
 · 10년 단위 운(대운): 지나온 운, 지금의 운, 다가올 운
 · 연도를 골라 보는 해마다의 운세와 열두 달 흐름, 조심할 것
 · 인생 운 그래프와 종합의견
@@ -133,7 +134,8 @@ Deungbul ("lantern") reads your Korean four-pillar chart, saju, together with fa
 · Your year, month, day and hour pillars from a solar-term calendar. Solar and lunar birthdays, and births anywhere in the world with local time zone and longitude.
 · If you do not know your birth time, read without it.
 · Five-element balance and the Ten Gods: their proportions, hidden stems and how they act on each other
-· Strength of your day master and the element you need
+· Strength of your day master and the element you need, by both balance and climate
+· Classical analysis: roots, bonds and clashes, the twelve stars and noble stars, sounding elements, and how this year touches your chart
 · Ten-year luck cycles: past, present and coming
 · Year-by-year fortune with a twelve-month flow and things to watch
 · A lifetime luck graph and an overall summary

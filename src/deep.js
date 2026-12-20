@@ -276,6 +276,7 @@ function renderSaju() {
     '<div class="block" id="s-struct"><h3>' + T('타고난 유형', 'Your innate type') + '</h3>' + its([[T(GYEOK_NICK[ni.gyeok.god] + ' 유형', GYEOK_NICK[ni.gyeok.god]), ni.gyeok.g[1], ni.gyeok.g[0] + ' (' + ni.gyeok.how + ')']].concat(grpTxt)) + '</div>' +
     '<div class="block"><h3>' + T('타고난 별', 'Your innate stars') + '</h3>' + (ssArr.length ? its(ssArr) : '<p class="note">' + T('두드러진 별이 없습니다.', 'No star stands out.') + '</p>') + '</div>' +
     '<div class="block"><h3>' + T('삶의 영역끼리의 관계', 'How the areas of your life relate') + '</h3>' + (ni.rel.length ? its(ni.rel.map(r => [r[1], r[2], r[3]])) : '<p class="note">' + T('서로 부딪히는 자리가 없어 구조가 안정적입니다.', 'No seats clash, so the structure is stable.') + '</p>') + '</div>' +
+    myeongriHTML() +
     '<div class="block" id="s-field"><h3>' + T('분야별 풀이', 'Reading by area') + '</h3>' + its(fields()) + '</div>' +
     '<div class="block"><h3>' + T('자리별 풀이', 'Reading by seat') + '</h3>' + its(palaces()) + '</div>' +
     '<div class="block needs-ai"' + (S.ai ? '' : ' hidden') + '><h3>' + T('AI 정밀 풀이', 'AI in-depth reading') + '</h3><div class="panel block"><p class="note">' + T('내 사주 전체를 AI가 읽고 지나온 운, 지금, 앞으로의 운을 쉬운 말로 이어서 풀어 줍니다. 1분쯤 걸립니다.', 'The AI reads your whole chart and explains your past, present and coming luck in plain words. It takes about a minute.') + '</p><button type="button" class="primary" id="deepGo">' + T('정밀 풀이 받기', 'Get the in-depth reading') + '</button><div class="ai-out" id="deepOut" aria-live="polite">' + esc(S.deepText || '') + '</div></div></div>' +

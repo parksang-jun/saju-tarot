@@ -70,6 +70,7 @@ function setLang(l) { try { localStorage.setItem('mw-lang', l); } catch (e) {} l
     '<li>Year-by-year fortune for any year you pick, with its twelve months</li><li>Your innate type and stars, and readings by area (temperament, work, money, partner)</li>' +
     '<li>Past, present and upcoming luck cycles, and the overall summary</li><li>The combined reading of your saju and today\'s tarot</li><li>A PDF document of your saju and face readings</li>' +
     '<li>Face reading by feature, changes that improve it, the age positions and a summary</li>');
+  { const pk = id('payPerk'); if (pk) pk.insertAdjacentHTML('beforeend', '<li>Classical analysis in detail: roots and support, balance and climate elements, the twelve stars, sounding elements, and how this year touches your chart</li>'); }
   html(id('payPerkTarot'), '<li>All ten positions of the Celtic Cross (keywords, what the picture means, what the position means)</li><li>Whole-spread analysis: makeup, what is abundant and missing, elemental dignity, the flow of time</li><li>You and your surroundings, aim and root, fear and outcome compared</li><li>A reading against your saju, a conclusion and three things to do now</li>');
   html(id('payPerkMatch'), '<li>Reading for each part of the outer, inner and daily-life match</li><li>An overall summary for the two of you</li>');
   html(id('payDemo'), 'Prototype mode. No real payment is made; the button only unlocks the content on this device.');

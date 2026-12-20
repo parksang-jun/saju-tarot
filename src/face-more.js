@@ -57,3 +57,24 @@ function faceMore(p, m, label) {
   const rank = p.keys.map(k => { const pc = clamp(facePct(m.z[k]), 3, 97), hi = pc >= 50; return label(k) + ': ' + T('100명 중 ' + (hi ? '큰 쪽에서 ' + (100 - pc + 1) : '작은 쪽에서 ' + (pc + 1)) + '번째쯤', 'about ' + (hi ? 100 - pc + 1 : pc + 1) + ' from the ' + (hi ? 'top' : 'bottom') + ' in 100'); }).join(' · ');
   return '<p class="fm"><b>' + T('이 자리가 뜻하는 것', 'What this seat means') + '</b> ' + f[0] + '</p><p class="fm"><b>' + T(g === 1 ? '강점을 쓰는 법' : g === 3 ? '보완하는 법' : '지키는 법', g === 1 ? 'Using this strength' : g === 3 ? 'How to make up for it' : 'Keeping it') + '</b> ' + f[g] + '</p>' + (rank ? '<p class="fm fmr"><b>' + T('내 수치', 'Your measurements') + '</b> ' + rank + '</p>' : '');
 }
+
+/* ===== 오악과 사독: 마의상법이 얼굴 전체의 짜임을 볼 때 쓰는 틀 =====
+   오악은 이마(남악)·코(중악)·두 광대(동악·서악)·턱(북악), 사독은 귀·눈·코·입의 네 물길.
+   정면 사진의 68개 점으로는 이마 높이와 귀를 잴 수 없어, 잴 수 있는 코·광대·턱과 눈·코·입·인중만 본다. */
+function faceClassic(m) {
+  const z = m.z, nose = (z.nl + z.nw) / 2, jaw = (z.jr + z.ch) / 2, cheek = -z.fr, sup = (jaw + cheek) / 2;
+  const it = (t, x, w) => '<div class="it"><b>' + t + '</b><p>' + x + '</p><p class="why">' + T('근거: ', 'Basis: ') + w + '</p></div>';
+  const ak = nose >= 0.4 && sup >= 0 ? T('가운데 산인 코가 우뚝하고, 광대와 턱이 사방에서 받쳐 줍니다. 상법에서 가장 좋게 치는 짜임으로, 내 힘과 주변의 도움이 함께 갑니다. 중년에 자리를 잡고 말년까지 이어집니다.', 'The central peak, the nose, stands tall, and the cheekbones and jaw support it from all sides. The classics rate this layout highest: your own strength and help from others move together. You settle in midlife and it carries into later years.')
+    : nose >= 0.4 ? T('코는 우뚝한데 받쳐 주는 광대와 턱이 약합니다. 상법은 이를 외로운 봉우리라 부릅니다. 혼자 힘으로 올라서지만 도와주는 사람이 적으니, 일부러 사람을 곁에 두고 나눠 맡기는 것이 좋습니다.', 'The nose stands tall, but the cheekbones and jaw that should support it are slight. The classics call this a lone peak. You rise by your own effort with few helpers, so deliberately keep people near and share the work.')
+    : nose < -0.4 && sup >= 0.3 ? T('광대와 턱은 든든한데 가운데 코가 낮습니다. 주변은 강하고 내가 부드러운 짜임으로, 앞에 나서기보다 받쳐 주는 자리에서 빛납니다. 좋은 사람과 손잡을 때 가장 큰 힘이 납니다.', 'The cheekbones and jaw are solid while the nose in the center is low. The surroundings are strong and you are gentle: you shine in a supporting seat more than out front, and are strongest alongside a good partner.')
+    : T('코와 광대, 턱이 어느 한쪽으로 치우치지 않고 고릅니다. 크게 솟은 곳이 없는 대신 무너지는 곳도 없어, 굴곡이 적고 꾸준한 삶을 뜻합니다.', 'Nose, cheekbones and jaw are even, with none dominating. Nothing towers and nothing gives way, which points to a steady life with few sharp turns.');
+  const rv = [[T('눈', 'eyes'), z.el], [T('코', 'nose'), z.nw], [T('입', 'mouth'), z.mw], [T('인중', 'philtrum'), z.ph]], good = rv.filter(x => x[1] >= 0), weak = rv.filter(x => x[1] < -0.5);
+  const dok = (good.length >= 3 ? T('네 물길 가운데 ' + good.map(x => x[0]).join(', ') + '이 길고 넉넉하게 트였습니다. 상법은 물길이 깊고 넓어야 재물이 마르지 않는다고 봅니다. 벌어들이는 길이 여럿이고 쉽게 끊기지 않습니다.', 'Of the waterways, your ' + good.map(x => x[0]).join(', ') + ' run long and open. The classics hold that deep, wide waterways keep wealth from drying up: you have several channels of income and they do not cut off easily.')
+    : good.length === 2 ? T('물길이 반은 넉넉하고 반은 좁습니다. 들어오는 것은 있으나 한꺼번에 크게 모이지는 않으니, 꾸준히 모으는 방식이 맞습니다.', 'Half the waterways are generous and half narrow. Money comes in, though not in one large pool, so steady saving suits you.')
+    : T('물길이 좁고 짧은 편입니다. 벌어도 새기 쉬우니 지출을 적어 두고 한 곳에 모으는 습관이 재물운을 바꿉니다.', 'The waterways are narrow and short. Earnings leak easily, so recording your spending and pooling it in one place is what changes your money luck.')) +
+    (weak.length && good.length >= 2 ? T(' 다만 ' + weak.map(x => x[0]).join(', ') + ' 쪽은 좁으니 그 자리가 뜻하는 일은 서두르지 마세요.', ' Still, your ' + weak.map(x => x[0]).join(', ') + ' are narrow, so do not rush what those features govern.') : '');
+  const s = v => (v >= 0 ? '+' : '') + v.toFixed(1) + 'σ';
+  return '<div class="block"><h3>' + T('얼굴 전체의 짜임 · 오악과 사독', 'The overall layout · five peaks and four waterways') + '</h3><p class="note">' + T('마의상법은 얼굴을 다섯 산(이마, 코, 두 광대, 턱)과 네 물길(귀, 눈, 코, 입)로 봅니다. 정면 사진으로는 이마 높이와 귀를 잴 수 없어, 잴 수 있는 곳만 풀었습니다.', 'Mayi\'s classic reads the face as five peaks (forehead, nose, two cheekbones, chin) and four waterways (ears, eyes, nose, mouth). A front photo cannot measure forehead height or ears, so only the measurable parts are read.') + '</p><div class="read">' +
+    it(T('다섯 산: 코와 그것을 받치는 산', 'Five peaks: the nose and what supports it'), ak, T('코 ', 'nose ') + s(nose) + T(' · 광대 ', ' · cheekbones ') + s(cheek) + T(' · 턱 ', ' · jaw ') + s(jaw)) +
+    it(T('네 물길: 재물이 흐르는 길', 'Four waterways: where wealth flows'), dok, rv.map(x => x[0] + ' ' + s(x[1])).join(' · ')) + '</div></div>';
+}

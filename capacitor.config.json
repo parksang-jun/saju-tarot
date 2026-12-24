@@ -6,6 +6,11 @@
     "backgroundColor": "#171513"
   },
   "ios": {
-    "backgroundColor": "#171513"
+    "backgroundColor": "#171513",
+    "includePlugins": [
+      "@capacitor/filesystem",
+      "@capacitor/share",
+      "@revenuecat/purchases-capacitor"
+    ]
   }
 }

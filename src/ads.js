@@ -3,16 +3,16 @@
 const ADS_CONFIG = {
   // Android: AdMob에서 만든 실제 보상형 광고 단위(등불사주 "오늘의 운세"). 앱 ID는 android/app/src/main/res/values/strings.xml 의 admob_app_id.
   androidRewarded: 'ca-app-pub-5724346706486152/6660428955',
-  // iOS: 아직 AdMob에 iOS 앱을 만들지 않아 구글의 데모 광고 단위를 쓴다. 앱 ID는 ios/App/App/Info.plist 의 GADApplicationIdentifier(데모 값).
-  iosRewarded: 'ca-app-pub-3940256099942544/1712485313',
-  testingIos: true
+  // iOS: 광고 없이 낸다(AdMob에 iOS 광고 단위가 생기면 iosRewarded를 채우고 capacitor.config.json 의 ios.includePlugins 에 admob 을 더한다).
+  iosRewarded: ''
 };
-const TIER = { free: '<span class="tier free">' + T('무료', 'Free') + '</span>', ad: '<span class="tier ad">' + T('광고 보고 보기', 'Watch an ad') + '</span>', get paid() { return '<span class="tier paid">' + T('유료 ', 'Paid ') + esc(Pay.price()) + '</span>'; } };   // 스토어에서 받은 실제 가격을 쓴다(아이폰은 990원이 아닐 수 있다)
+const ADS_OFF = NATIVE && window.Capacitor.getPlatform() === 'ios' && !ADS_CONFIG.iosRewarded;   // 광고 없는 판: 광고로 열던 것을 무료로 연다
+const TIER = { free: '<span class="tier free">' + T('무료', 'Free') + '</span>', get ad() { return ADS_OFF ? TIER.free : '<span class="tier ad">' + T('광고 보고 보기', 'Watch an ad') + '</span>'; }, get paid() { return '<span class="tier paid">' + T('유료 ', 'Paid ') + esc(Pay.price()) + '</span>'; } };   // 스토어에서 받은 실제 가격을 쓴다(아이폰은 990원이 아닐 수 있다)
 const Ads = {
   ok: false, busy: false, msg: '',
-  testing() { return window.Capacitor.getPlatform() === 'ios' && ADS_CONFIG.testingIos; },
-  async init() { if (!NATIVE || !window.CapAdMob) return; try { await window.CapAdMob.initialize({ initializeForTesting: this.testing() }); this.ok = true; } catch (e) {} },
-  unlocked(kind) { return !!S.premium || store.get('mw-ad-' + kind) === todayStr(); },
+  testing() { return false; },
+  async init() { if (!NATIVE || ADS_OFF || !window.CapAdMob) return; try { await window.CapAdMob.initialize({ initializeForTesting: this.testing() }); this.ok = true; } catch (e) {} },
+  unlocked(kind) { return ADS_OFF || !!S.premium || store.get('mw-ad-' + kind) === todayStr(); },
   grant(kind) { store.set('mw-ad-' + kind, todayStr()); },
   /* 광고를 끝까지 보면 true, 중간에 닫으면 false. 광고를 불러오지 못하면 사용자를 막지 않고 연다. */
   async watch(kind) {

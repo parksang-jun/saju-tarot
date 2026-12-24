@@ -2,7 +2,7 @@
    앱에서는 스토어 인앱결제(RevenueCat), 웹 미리보기에서는 테스트 모드. */
 const PAY_CONFIG = {
   androidKey: 'REPLACE_WITH_REVENUECAT_ANDROID_PUBLIC_KEY',   // RevenueCat > Project > API keys > Google Play
-  iosKey: 'REPLACE_WITH_REVENUECAT_IOS_PUBLIC_KEY',
+  iosKey: 'appl_TAsrstaoWIOVCfUlWUCuKWQQLSP',
   productId: 'reading_1000',                                  // 플레이 콘솔의 소모성 인앱 상품 ID(내부 이름. 가격은 990원으로 등록한다)
   priceLabel: T('990원', '₩990'),                                      // 스토어 가격을 못 불러왔을 때와 웹 미리보기에서 쓰는 표시
   termsUrl: 'https://parksang-jun.github.io/deungbul/terms.html',                      // 출시 전 실제 주소로 교체

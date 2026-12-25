@@ -28,7 +28,7 @@ App Store Connect에 그대로 붙여 넣는 값. 구글플레이용은 `store-l
 홍보 문구(170자)
 
 ```
-사주, 관상, 궁합, 별자리, 타로를 한 앱에서 겹쳐 읽습니다. 오늘의 운세와 타로, 별자리는 광고 한 번으로, 상세 풀이와 PDF 문서는 구독 없이 한 번 결제로 봅니다.
+사주, 관상, 궁합, 별자리, 타로를 한 앱에서 겹쳐 읽습니다. 오늘의 운세와 타로, 별자리는 무료로, 상세 풀이와 PDF 문서는 구독 없이 한 번 결제로 봅니다.
 ```
 
 키워드(100자)
@@ -87,9 +87,8 @@ App Store Connect에 그대로 붙여 넣는 값. 구글플레이용은 `store-l
 · 입력한 정보는 기기 안에만 저장되고, 관상 사진은 저장하지 않습니다. 회원 가입이 없고, 화면 맨 아래에서 언제든 전부 지울 수 있습니다.
 
 ■ 무료와 유료
-· 무료: 사주 원국, 올해 총운, 궁합 총점, 관상 얼굴형과 총점
-· 광고 보고 보기: 오늘의 운세, 오늘의 운세 타로, 별자리(각각 광고 한 번에 그날 하루)
-· 유료 990원: 사주 한 명의 상세 풀이 전체(관상 상세, 통합 리딩, 풀이 문서 PDF 포함, 광고 없음), 궁합 한 쌍의 상세 풀이, 심층 타로 한 판(뽑기와 첫 자리는 무료)
+· 무료: 사주 원국, 올해 총운, 오늘의 운세, 오늘의 운세 타로, 별자리, 궁합 총점, 관상 얼굴형과 총점
+· 유료 990원: 사주 한 명의 상세 풀이 전체(관상 상세, 통합 리딩, 풀이 문서 PDF 포함), 궁합 한 쌍의 상세 풀이, 심층 타로 한 판(뽑기와 첫 자리는 무료)
 · 구독이 없습니다. 한 번 결제한 사주와 궁합은 그 기기에서 계속 볼 수 있습니다.
 
 이 앱의 사주, 타로, 궁합, 관상, 별자리 풀이와 점수는 오락·참고용입니다. 건강, 법률, 투자 등 중요한 결정의 근거로 쓰지 마세요.
@@ -118,7 +117,7 @@ Saju, Face Reading & Stars
 홍보 문구
 
 ```
-Saju, face reading, match, astrology and tarot in one app. Daily fortune, tarot and stars open with one ad; detailed readings and a PDF come with a one-time purchase.
+Saju, face reading, match, astrology and tarot in one app. Daily fortune, tarot and stars are free; detailed readings and a PDF come with a one-time purchase.
 ```
 
 키워드
@@ -177,9 +176,8 @@ Deungbul ("lantern") reads your Korean four-pillar chart, saju, together with fa
 · What you enter stays on your device, and face photos are not stored. No account is needed, and you can erase everything at the bottom of the screen.
 
 ■ Free and paid
-· Free: your four pillars, this year's overall fortune, match score, face type and score
-· With an ad: daily fortune, today's fortune tarot, Stars (one ad opens each for the day)
-· Paid, one-time: the full detailed reading for one person's saju (detailed face reading, combined reading and PDF document included, no ads), the detailed reading for one pair, or one in-depth tarot spread (drawing and the first position are free)
+· Free: your four pillars, this year's overall fortune, daily fortune, today's fortune tarot, Stars, match score, face type and score
+· Paid, one-time: the full detailed reading for one person's saju (detailed face reading, combined reading and PDF document included), the detailed reading for one pair, or one in-depth tarot spread (drawing and the first position are free)
 · No subscription. A reading you opened stays open on that device.
 
 Saju, tarot, match, face and astrology readings and scores in this app are for entertainment and reference. Do not use them as a basis for health, legal or investment decisions.
@@ -207,14 +205,9 @@ Saju, tarot, match, face and astrology readings and scores in this app are for e
 | 데이터 | 용도 | 사용자와 연결 | 추적 |
 |---|---|---|---|
 | 구입 내역 | 앱 기능 | 아니요 | 아니요 |
-| 기기 ID | 제3자 광고, 앱 기능 | 아니요 | 아니요 |
-| 대략적인 위치 | 제3자 광고 | 아니요 | 아니요 |
-| 광고 데이터 | 제3자 광고 | 아니요 | 아니요 |
-| 제품 상호작용 | 제3자 광고, 분석 | 아니요 | 아니요 |
-| 충돌 데이터, 성능 데이터 | 분석 | 아니요 | 아니요 |
 
-- 구입 내역은 결제 처리(RevenueCat), 나머지는 광고 SDK(Google AdMob)가 모으는 것이다
-- 앱은 추적 허용 창(ATT)을 띄우지 않으므로 광고 식별자(IDFA)를 쓰지 않는다. 그래서 "추적"은 전부 아니요
+- 1.14(광고 없는 판)는 구입 내역 하나만 고른다. 결제 처리(RevenueCat)가 모으는 것이다
+- 광고를 다시 넣는 버전에서는 기기 ID, 대략적인 위치, 광고 데이터, 제품 상호작용, 충돌·성능 데이터를 다시 넣는다
 - 생년월일, 이름, 얼굴 사진은 기기 밖으로 나가지 않으므로 고르지 않는다
 
 ## 심사 메모(App Review Information > Notes)
@@ -225,12 +218,12 @@ Saju, tarot, match, face and astrology readings and scores in this app are for e
 1. 로그인이 없습니다. 첫 화면에서 생년월일을 넣으면 바로 씁니다.
 2. 관상: "관상" 탭에서 정면 사진을 찍거나 고릅니다. 사진은 기기 안에서 얼굴 68개 점의 위치만 재고, 저장하거나 서버로 보내지 않습니다. 얼굴로 사람을 식별하지 않습니다.
 3. 유료 기능: 자물쇠가 걸린 곳을 누르면 소모품 인앱 구입(reading_1000)으로 사주 한 명 또는 궁합 한 쌍의 상세 풀이가 열립니다. 샌드박스 계정으로 확인할 수 있습니다. 구독은 없습니다.
-4. 보상형 광고: "오늘의 운세", "오늘의 운세 타로", "별자리"는 광고를 끝까지 보면 각각 그날 하루 열립니다. 광고가 준비되지 않으면 광고 없이 열립니다.
+4. 광고: 이 버전에는 광고가 없습니다. "오늘의 운세", "오늘의 운세 타로", "별자리"는 무료로 열립니다.
 5. 풀이 문서: 유료로 연 사주 화면 맨 아래에서 사주와 관상 풀이를 PDF로 만듭니다. 기기 안에서 만들어 공유 창으로 넘기며 서버로 보내지 않습니다.
 6. 심층 타로: 타로 탭 아래에서 질문을 정하고 열 장을 뽑습니다. 뽑기와 첫 자리 풀이는 무료이고, 나머지는 같은 소모성 상품(990원)으로 한 판씩 엽니다.
 7. 풀이는 오락·참고용이라고 앱 안에 적어 두었습니다.
 
-The app reads Korean four-pillar astrology (saju) together with face-proportion reading. No account is required. Face photos are measured on device only (68 landmark positions) and are never stored or uploaded; no face identification is performed. Paid content is unlocked with the consumable in-app purchase "reading_1000". The daily fortune, daily tarot and astrology tabs each open for the day after a rewarded ad. An opened reading can be exported as a PDF that is generated on device and handed to the system share sheet.
+The app reads Korean four-pillar astrology (saju) together with face-proportion reading. No account is required. Face photos are measured on device only (68 landmark positions) and are never stored or uploaded; no face identification is performed. Paid content is unlocked with the consumable in-app purchase "reading_1000". This version contains no ads; the daily fortune, daily tarot and astrology tabs are free. An opened reading can be exported as a PDF that is generated on device and handed to the system share sheet.
 ```
 
 - 연락처: Martin park, knkbpark@gmail.com, 전화번호
